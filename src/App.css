@@ -69,7 +69,7 @@ input{
 /* helper classes*/
 .container{
   background-color: #bee9bb;
-  width: 70%;
+  max-width: 70%;
   padding: 3em 3em;
   border-radius: 40px;
   border: 1px solid #000000;
