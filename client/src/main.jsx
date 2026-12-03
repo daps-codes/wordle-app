@@ -5,6 +5,9 @@ import Begin from './pages/Begin.jsx'
 import Game from './pages/Game.jsx'
 import Result from './pages/Result.jsx'
 import Bye from './pages/Bye.jsx'
+import Register from './pages/register.jsx'
+import Login from './pages/login.jsx'
+
 import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 
 const router = createBrowserRouter([
@@ -28,6 +31,14 @@ const router = createBrowserRouter([
         path: "/bye",
         element: <Bye />
     },
+    {
+        path: "/register",
+        element: <Register />
+    },
+    {
+        path: "/login",
+        element: <Login />
+    }
 ])
 
 createRoot(document.getElementById('root')).render(
