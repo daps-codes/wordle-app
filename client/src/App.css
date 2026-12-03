@@ -147,3 +147,22 @@ input{
   flex-direction: column;
   gap: 4px;
 }
+
+/* Register */
+.form{
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.form input{
+  width: 20em;
+  max-width: 100%;
+  padding: 1em .8em;
+  border: none;
+  border-radius: 5px;
+}
+.field{
+  display: flex;
+  flex-direction: column;
+}
