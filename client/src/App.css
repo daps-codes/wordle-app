@@ -162,6 +162,10 @@ input{
   border: none;
   border-radius: 5px;
 }
+
+.form input:focus{
+  border: 1px solid black;
+}
 .field{
   display: flex;
   flex-direction: column;
