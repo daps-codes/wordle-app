@@ -18,4 +18,9 @@ router.get('/get-users', (req, res)=>{
     console.log(usersMap)
     res.json(usersMap);
 })
+
+// Update a user's streak
+router.put('/update-streak/:id', (req, res) => {
+    
+})
 export default router
