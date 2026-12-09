@@ -1,61 +1,61 @@
 import express from "express";
+import bcrypt from 'bcryptjs'
+import jwt from 'jsonwebtoken'
+import db from '../db.js'
 
 const router = express.Router()
 
 router.post('/register', (req, res) =>{
-    const currentUsers = usersMap.size;
-    const user = req.body;
-    let alreadyExists = false;
-    //console.log("User",user);
-    if(currentUsers == 0){
-        console.log("Empty Database. Added a user!");
-        usersMap.set(currentUsers, user);
-    }else{
-        
-        for(let entry of usersMap.values()){
-            if((entry.username == user.username || entry.email == user.email)){
-                alreadyExists = true;
-            }       
-        }
+    const {name, email, password } = req.body;
+    
+    //Encrypt the password
+    const hashedPwd = bcrypt.hashSync(password, 8)
 
-        if(!alreadyExists){
-            console.log("New User added")
-            usersMap.set(currentUsers, user)
-            res.sendStatus(200);
-        }else{
-            console.log("User already existssss");
-            res.sendStatus(302);
-        }
+    //save the new user and hashed password to the database
+    try{
+        const insertUser = db.prepare(`INSERT INTO users(name, email, password) VALUES(?,?,?)`)
+        const result = insertUser.run(name, email, hashedPwd)
+        
+        const userID = result.lastInsertRowid;
+
+        // Set default steak(0)
+        const setStreak = db.prepare(`INSERT INTO streaks(user_id) VALUES(?)`)
+        setStreak.run(userID)
+
+        // Create a token and send back the token
+        const token = jwt.sign({id: userID }, process.env.JWT_SECRET, {expiresIn: '24h'})
+        res.json({ token })
+    }catch(err){
+        console.log(err.message)
+        res.sendStatus(503)
     }
 })
 
 router.post('/login', (req, res) =>{    
-    const currentUsers = usersMap.size;
-    const user = req.body;
-    let loggedIn = false;
+    const  { email, password } = req.body
 
-    if(currentUsers == 0){
-        console.log("Empty Database. Please register.");
-    }else{
-        
-        for(let entry of usersMap.values()){
-            
-            if((entry.username == user.username || entry.email == user.email) && entry.password == user.password){
-                loggedIn = true;
-                res.json(entry)
-            }       
-        
+    try{
+        const getUser = db.prepare(`SELECT * FROM users WHERE email = ?`)
+        const user = getUser.get(email)
+
+        // guard condition: if there is no user
+        if(!user){
+            return res.status(404).send({message: "User not found."})
         }
 
-        if(loggedIn){
-            //res.sendStatus(200);
-            console.log("Logged In successfully.")
-        }else{
-            res.sendStatus(404);
-            console.log("Invalid credentials.")
+        const passwordIsValid = bcrypt.compareSync(password, user.password)
+
+        // Password not matching
+        if(!passwordIsValid){
+            return res.status(401).send({message: "Invalid password."})
         }
+
+        const token = jwt.sign({id: user.id}, process.env.JWT_SECRET, {expiresIn: '24h'})
+        res.json({ token })
+    }catch(err){
+        console.log(err.message)
+        res.sendStatus(503)
     }
-    
 })
 
 export default router
