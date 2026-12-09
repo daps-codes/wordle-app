@@ -8,8 +8,9 @@ const db = new DatabaseSync(':memory:')
 db.exec(`
     CREATE TABLE users(
         id INTEGER PRIMARY KEY AUTOINCREMENT,
-        username TEXT UNIQUE,
-        profile_pic_url TEXT,
+        name TEXT,
+        email TEXT UNIQUE,
+        profile_pic_url TEXT DEFAULT '',
         password TEXT
     )    
 `)
@@ -18,8 +19,8 @@ db.exec(`
 db.exec(`
     CREATE TABLE streaks(
         user_id INTEGER PRIMARY KEY,
-        last_correct_day TEXT,
-        streak INTEGER
+        last_correct_day TEXT DEFAULT '',
+        streak INTEGER DEFAULT 0
     )
 `)
 
