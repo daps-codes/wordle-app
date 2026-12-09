@@ -14,4 +14,6 @@ async function getWord(){
     }
 }
 
-module.exports = { getWord };
+export default getWord
+
+//module.exports = { getWord };
