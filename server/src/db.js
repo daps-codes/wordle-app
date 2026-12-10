@@ -30,7 +30,7 @@ db.exec(`
     CREATE TABLE wotd(
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         wotd TEXT UNIQUE,
-        day TEXT,
+        day TEXT
     )
 `)
 export default db

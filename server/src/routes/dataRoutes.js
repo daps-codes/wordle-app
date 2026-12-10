@@ -30,16 +30,18 @@ cron.schedule('0 0 * * *', async () => {
 })
 
 
-// Gets the word of the day if there isn't one
-router.get('/word', async (req, res) =>{
+// Gets the word of the day 
+router.get('/word', (req, res) =>{
     res.json({ word: wordOfTheDay });
     console.log("Request handled");
 })
 
 // Gets all the users who are in the database
 router.get('/get-users', (req, res)=>{
-    console.log(usersMap)
-    res.json(usersMap);
+    const getUsers = db.prepare(`SELECT * FROM users`)
+    const users = getUsers.all();
+
+    res.json(users);
 })
 
 // Update a user's streak
