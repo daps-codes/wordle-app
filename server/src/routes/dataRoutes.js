@@ -8,7 +8,23 @@ let wordOfTheDay = "";
 
 // Runs every 24 hours at midnight (00:00)
 cron.schedule('0 0 * * *', async () => {
-    wordOfTheDay = await getWord()
+    let alreadyExists = false;
+    
+    //Checks that the word fetched is not already in the DB
+    do{
+        wordOfTheDay = await getWord()
+        const checkWord = db.prepare(`SELECT wotd FROM wotd WHERE wotd = ?`);
+        const word = checkWord.get(wordOfTheDay);
+
+        // If we get a table entry, toogle boolean flag to true
+        if(word){
+            alreadyExists = true;
+        }else{
+            alreadyExists = false;
+        }
+
+    }while(alreadyExists)
+
     const setWord = db.prepare(`INSERT INTO wotd(wotd, day) VALUES(?,?)`);
     setWord.run(wordOfTheDay, new Date().toISOString());
 })
