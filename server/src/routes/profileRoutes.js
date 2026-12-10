@@ -33,8 +33,13 @@ router.put('/:id', (req,res)=>{
 })
 
 //"Delete" a user profile
-router.delete('/:id',(req, res)=>{
+router.put('/delete/:id',(req, res)=>{
+    const { id } = req.params
 
+    const deleteUser = db.prepare(`UPDATE users SET isDeleted = ? WHERE id = ?`)
+    deleteUser.run(1, id)
+
+    res.json({message: "Profile deleted."})
 })
 
 export default router
