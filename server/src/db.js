@@ -10,6 +10,7 @@ db.exec(`
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         name TEXT,
         email TEXT UNIQUE,
+        isDeleted BOOLEAN DEFAULT 0,
         profile_pic_url TEXT DEFAULT '',
         password TEXT
     )    
