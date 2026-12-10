@@ -25,4 +25,12 @@ db.exec(`
     )
 `)
 
+// Word of the day table
+db.exec(`
+    CREATE TABLE wotd(
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        wotd TEXT UNIQUE,
+        day TEXT,
+    )
+`)
 export default db
