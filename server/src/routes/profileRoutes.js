@@ -35,9 +35,9 @@ router.put('/:id', (req,res)=>{
 //"Delete" a user profile
 router.put('/delete/:id',(req, res)=>{
     const { id } = req.params
-
+    const { isDeleted } = req.body
     const deleteUser = db.prepare(`UPDATE users SET isDeleted = ? WHERE id = ?`)
-    deleteUser.run(1, id)
+    deleteUser.run(isDeleted, id)
 
     res.json({message: "Profile deleted."})
 })
