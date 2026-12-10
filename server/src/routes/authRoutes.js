@@ -35,7 +35,8 @@ router.post('/login', (req, res) =>{
     const  { email, password } = req.body
 
     try{
-        const getUser = db.prepare(`SELECT * FROM users WHERE email = ?`)
+        //Gets a user that has the matching email and hasn't been deleted
+        const getUser = db.prepare(`SELECT * FROM users WHERE email = ? AND isDeleted = 0`)
         const user = getUser.get(email)
 
         // guard condition: if there is no user
