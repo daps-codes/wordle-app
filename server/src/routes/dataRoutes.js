@@ -46,6 +46,23 @@ router.get('/get-users', (req, res)=>{
 
 // Update a user's streak
 router.put('/update-streak/:id', (req, res) => {
-    
+    const { won } = req.body
+
+    //if the user won, increase the streak by 1
+    if(won){
+        // Gets the old streak
+        const getStreak = db.prepare(`SELECT streak FROM streaks WHERE user_id = ?`)
+        const streak = getStreak.get(req.userId)
+
+        // Updates the streak
+        const newStreak = Number(streak.streak) + 1;
+        const updateStreak = db.prepare(`UPDATE streaks SET streak = ? WHERE user_id = ?`)
+        updateStreak.run(newStreak, req.userId)
+    }else{ // if the user loses, rest to 0
+        const updateStreak = db.prepare(`UPDATE streaks SET streak = ? WHERE user_id = ?`)
+        updateStreak.run(0, req.userId)
+    }
+
+    res.json({message: "The streak has been updated"})
 })
 export default router
