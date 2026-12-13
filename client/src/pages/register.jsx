@@ -3,8 +3,6 @@ import { useNavigate, Link } from "react-router-dom"
 
 const server_url = "http://localhost:3000"
 
-
-
 function Register(){
     
     const navigate = useNavigate();
@@ -13,7 +11,7 @@ function Register(){
             event.preventDefault();
             const formData = new FormData(event.target)
             const userObj = Object.fromEntries(formData.entries());
-            const url = `${server_url}/register`;
+            const url = `${server_url}/auth/register`;
             try{
                 const response = await fetch(url, {
                     method: 'POST',
@@ -41,8 +39,8 @@ function Register(){
             <h3>Register Now</h3>
             <form onSubmit={handleSubmit} id="register" action="" className="form" method="post">
                 <div className="field">
-                <label htmlFor="username">Username</label>
-                <input type="text" name="username" placeholder="Username" required></input>
+                <label htmlFor="Name">Name</label>
+                <input type="text" name="name" placeholder="Enter Name" required></input>
                 </div>
 
                 <div className="field">
