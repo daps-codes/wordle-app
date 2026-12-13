@@ -7,6 +7,7 @@ import Result from './pages/Result.jsx'
 import Bye from './pages/Bye.jsx'
 import Register from './pages/register.jsx'
 import Login from './pages/login.jsx'
+import Profile from './pages/profile.jsx'
 
 import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 
@@ -38,6 +39,10 @@ const router = createBrowserRouter([
     {
         path: "/login",
         element: <Login />
+    },
+    {
+        path: "/profile",
+        element: <Profile />
     }
 ])
 
