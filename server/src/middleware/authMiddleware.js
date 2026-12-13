@@ -1,6 +1,11 @@
 import jwt from 'jsonwebtoken'
 
+const publicPaths = ['/word']
+
 function authMiddleware(req, res, next){
+    if(publicPaths.includes(req.path)){
+        return next();
+    }
     const token = req.headers['authorization']
 
     if(!token){ res.status(401).json({message: "No token provided"})}
