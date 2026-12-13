@@ -6,8 +6,7 @@ const router = express.Router()
 
 let wordOfTheDay = "";
 
-// Runs every 24 hours at midnight (00:00)
-cron.schedule('0 0 * * *', async () => {
+async function retrieveWord(){
     let alreadyExists = false;
     
     //Checks that the word fetched is not already in the DB
@@ -27,8 +26,18 @@ cron.schedule('0 0 * * *', async () => {
 
     const setWord = db.prepare(`INSERT INTO wotd(wotd, day) VALUES(?,?)`);
     setWord.run(wordOfTheDay, new Date().toISOString());
+}
+
+// Runs every 24 hours at midnight (00:00)
+cron.schedule('0 0 * * *', () => {
+    retrieveWord()
 })
 
+// Checks if it's past midnight and there's still no word of the day
+const now = new Date();
+if(now.getHours() > 0 && wordOfTheDay == "" ){
+   retrieveWord();
+}
 
 // Gets the word of the day 
 router.get('/word', (req, res) =>{
