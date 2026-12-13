@@ -1,9 +1,7 @@
 import { useEffect } from "react"
-import { useNavigate, useLocation } from "react-router-dom"
+import { useNavigate, useLocation, Link } from "react-router-dom"
 
 const server_url = "http://localhost:3000"
-
-
 
 function Login(){
     const navigate = useNavigate();
@@ -13,7 +11,7 @@ function Login(){
     event.preventDefault();
 
     const userObj = Object.fromEntries(new FormData(event.target).entries());
-    const url = `${server_url}/login`
+    const url = `${server_url}/auth/login`
 
     try{
         const response = await fetch(url, {
@@ -27,9 +25,12 @@ function Login(){
         if(!response.ok){
             throw new Error(`Response Status: ${response.status}`)
         }
-        document.getElementById('response').textContent = ''
+        
         const result = await response.json()
-        //console.log(result)
+        console.log(result);
+        document.getElementById('response').textContent = "";
+        localStorage.setItem('token', result.token)
+        navigate('/profile')
     }catch(error){
         document.getElementById('response').textContent = "Username or Password is incorrect.";
     }
@@ -61,6 +62,7 @@ function Login(){
                 <input type="password" name="password" required></input>
                 </div>
                 <input className="button" type="submit" value={"Log In"}/>
+                <p>Not a user? <Link to="/register">Register</Link></p>
             </form>
         </div>
     )
