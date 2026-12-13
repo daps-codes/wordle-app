@@ -14,7 +14,7 @@ function Login(){
     const url = `${server_url}/auth/login`
 
     try{
-        const response = await fetch(url, {
+        let response = await fetch(url, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
@@ -27,16 +27,35 @@ function Login(){
         }
         
         const result = await response.json()
-        console.log(result);
+
         document.getElementById('response').textContent = "";
         localStorage.setItem('token', result.token)
+        
+        // Checks if the streak has already been updated for the day
+        if(localStorage.getItem('updatedStreak') == null){
+            // Update the user streak
+            const streakUrl = `${server_url}/data/update-streak`
+            const streakResponse = await fetch(streakUrl, {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `${result.token}`
+                },
+                body: JSON.stringify({"won": localStorage.getItem('won')})
+            });
+
+            if(!streakResponse.ok){
+                throw new Error(`Response Status: ${streakResponse.status}`)
+            }
+
+            // Sets the flag for the streak being updated to avoid multiple streak updates in a day
+            localStorage.setItem('updatedStreak', 'true');
+        }
         navigate('/profile')
     }catch(error){
         document.getElementById('response').textContent = "Username or Password is incorrect.";
     }
-
-
-    }
+}
 
     useEffect(()=>{
        

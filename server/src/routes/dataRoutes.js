@@ -54,7 +54,7 @@ router.get('/get-users', (req, res)=>{
 })
 
 // Update a user's streak
-router.put('/update-streak/:id', (req, res) => {
+router.put('/update-streak', (req, res) => {
     const { won } = req.body
 
     //if the user won, increase the streak by 1

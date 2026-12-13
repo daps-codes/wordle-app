@@ -22,7 +22,6 @@ function profile(){
             }
 
             const result = await response.json();
-            console.log(result);
 
             // update page with details
             document.getElementById('profile-pic').src = "https://i.pinimg.com/736x/00/0e/75/000e751a1853076113bdeb7d25a5e29e.jpg"

@@ -7,8 +7,9 @@ function Result(){
 
     const congrats = "Congratulations! You win. The Word of the Day is";
     const lossMsg = "Unfortunately you lost. The Word of the Day is";
-    //const  = "BREAK";
+    
     useEffect(()=>{
+        localStorage.setItem('won', won);
         const resultGrid = document.getElementById('result-grid');
         console.log(resultGrid)
         console.log(JSON.parse(localStorage.getItem(`Outcome-${1}`)));
