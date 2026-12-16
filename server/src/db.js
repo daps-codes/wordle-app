@@ -12,7 +12,8 @@ db.exec(`
         email TEXT UNIQUE,
         isDeleted BOOLEAN DEFAULT 0,
         profile_pic_url TEXT DEFAULT '',
-        password TEXT
+        password TEXT,
+        date_joined TEXT
     )    
 `)
 
