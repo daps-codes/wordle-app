@@ -25,7 +25,8 @@ async function retrieveWord(){
     }while(alreadyExists)
 
     const setWord = db.prepare(`INSERT INTO wotd(wotd, day) VALUES(?,?)`);
-    setWord.run(wordOfTheDay, new Date().toISOString());
+    setWord.run(wordOfTheDay, new Date().toLocaleString().slice(0,10));
+    console.log(`The word of the day is ${wordOfTheDay}`)
 }
 
 // Runs every 24 hours at midnight (00:00)
@@ -63,10 +64,32 @@ router.put('/update-streak', (req, res) => {
         const getStreak = db.prepare(`SELECT streak FROM streaks WHERE user_id = ?`)
         const streak = getStreak.get(req.userId)
 
-        // Updates the streak
-        const newStreak = Number(streak.streak) + 1;
-        const updateStreak = db.prepare(`UPDATE streaks SET streak = ? WHERE user_id = ?`)
-        updateStreak.run(newStreak, req.userId)
+        //Gets date
+        const date = new Date();
+        const today = date.toLocaleString().slice(0,10)
+
+        //  checks if it's the user's first time
+        if(streak.last_correct_day == ''){ // first time
+            // Updates the streak
+            const newStreak = Number(streak.streak) + 1;
+            const updateStreak = db.prepare(`UPDATE streaks SET streak = ?, last_correct_day = ? WHERE user_id = ?`)
+            updateStreak.run(newStreak, today, req.userId)
+        }else{ // if not first time, check if their last correct day was yesterday
+            date.setDate(date.getDate() - 1)
+            date.toLocaleString();
+            const yesterday = date.toLocaleString().slice(0,10);
+            // if the user was correct yesterday
+            if(streak.last_correct_day ==  yesterday){
+                // Updates the streak
+                const newStreak = Number(streak.streak) + 1;
+                const updateStreak = db.prepare(`UPDATE streaks SET streak = ?, last_correct_day = ? WHERE user_id = ?`)
+                updateStreak.run(newStreak, today, req.userId);
+            }else{
+                // restarts the streak
+                const updateStreak = db.prepare(`UPDATE streaks SET streak = ?, last_correct_day = ? WHERE user_id = ?`)
+                updateStreak.run(1, today, req.userId)
+            }
+        }
     }else{ // if the user loses, rest to 0
         const updateStreak = db.prepare(`UPDATE streaks SET streak = ? WHERE user_id = ?`)
         updateStreak.run(0, req.userId)
