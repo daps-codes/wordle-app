@@ -13,8 +13,8 @@ router.post('/register', (req, res) =>{
 
     //save the new user and hashed password to the database
     try{
-        const insertUser = db.prepare(`INSERT INTO users(name, email, password) VALUES(?,?,?)`)
-        const result = insertUser.run(name, email, hashedPwd)
+        const insertUser = db.prepare(`INSERT INTO users(name, email, password, date_joined) VALUES(?,?,?,?)`)
+        const result = insertUser.run(name, email, hashedPwd, new Date().toLocaleString().slice(0,10))
         
         const userID = result.lastInsertRowid;
 
