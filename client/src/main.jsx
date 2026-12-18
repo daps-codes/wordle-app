@@ -10,6 +10,7 @@ import Login from './pages/login.jsx'
 import Profile from './pages/profile.jsx'
 
 import { createBrowserRouter, RouterProvider } from 'react-router-dom'
+import EditProfile from './pages/editProfile.jsx'
 
 const router = createBrowserRouter([
     {
@@ -43,6 +44,10 @@ const router = createBrowserRouter([
     {
         path: "/profile",
         element: <Profile />
+    },
+    {
+        path: "/edit-profile",
+        element: <EditProfile />
     }
 ])
 
