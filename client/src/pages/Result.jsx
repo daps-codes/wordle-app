@@ -11,20 +11,13 @@ function Result(){
     useEffect(()=>{
         localStorage.setItem('won', won);
         const resultGrid = document.getElementById('result-grid');
-        console.log(resultGrid)
-        console.log(JSON.parse(localStorage.getItem(`Outcome-${1}`)));
+        
         resultGrid.innerHTML = new Array(round).fill('').map((item, index)=>{
             return `<div style="display: flex; gap: 4px;">${JSON.parse(localStorage.getItem(`Outcome-${index}`)).map((item)=>{
                 return  `<div style="background-color: ${item}; width: 1rem; height:1rem;"></div>`
             }).join('')}</div>`}
             ).join('');
-        //
-        //resultGrid.innerHTML = new Array(round).fill('ass').map((item, index)=>{
-          //  return `<div>${item}</div>`
-            //console.log("Item: "+item+" Index: "+index)
-        //}).join('');
         
-        console.log(resultGrid)
     }, [])  
     return (
         <div className='container'>
