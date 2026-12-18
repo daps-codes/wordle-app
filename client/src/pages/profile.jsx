@@ -1,9 +1,10 @@
 import { useEffect } from 'react'
+import { useNavigate } from 'react-router-dom';
 
 const server_url = "http://localhost:3000"
 
 function profile(){
-    //
+    //gets profile data on render
     useEffect(()=>{
         async function fetchData(){
         const token = localStorage.getItem('token');
@@ -23,8 +24,11 @@ function profile(){
 
             const result = await response.json();
 
+            // Store user object into localStorage
+            localStorage.setItem('user', JSON.stringify(result));
+
             // update page with details
-            document.getElementsByClassName('profile-pic')[0].src = "https://i.pinimg.com/736x/00/0e/75/000e751a1853076113bdeb7d25a5e29e.jpg"
+            document.getElementsByClassName('profile-pic')[0].src = result.profile_pic_url 
             document.getElementById('name').textContent = result.name
             document.getElementById('email').textContent = result.email
             document.getElementById('date').textContent = result.date_joined
@@ -34,7 +38,14 @@ function profile(){
         }
         }
         fetchData()
+
     },[])
+
+    const navigate = useNavigate()
+
+    const edit = () => {
+        navigate("/edit-profile")
+    }
 
     return(
         <div id="profile-page">
@@ -59,7 +70,7 @@ function profile(){
                         <p id="date"></p>
                     </label>
                     </div>
-                    <button className="button edit-btn">Edit</button>
+                    <button onClick={edit} className="button edit-btn" id="editBtn">Edit</button>
                 </div>
 
                 <label id="streak-label">Streak
